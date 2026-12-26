@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>동네꽃집 | 예시로 만든 꽃집 홈페이지</title>
+<style>
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:"Noto Sans KR","Malgun Gothic",sans-serif;color:#23392d;background:#fff;line-height:1.6;word-break:keep-all}
+a{color:inherit;text-decoration:none}img{display:block;width:100%;object-fit:cover}button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,.logo{font-family:"Noto Serif KR","Batang",serif;font-weight:600;letter-spacing:-.03em}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;height:76px;padding:0 5vw;background:#fff}
+.logo{font-size:26px}nav{display:flex;gap:34px;align-items:center;font-size:16px}
+.btn{display:inline-block;background:#23392d;color:#fff;font-weight:700;padding:14px 28px;border-radius:4px}
+.hero{position:relative;display:grid;grid-template-columns:45vw 1fr;height:calc(100vh - 76px);min-height:640px;background:#d5e6c3;transition:background .5s}
+.hero>div{padding:0 0 0 5vw;align-self:center;position:relative;z-index:1}.hero>.pics{position:absolute;inset:0 0 0 45vw;padding:0;z-index:0;overflow:hidden;align-self:stretch;height:100%}.pics img{position:absolute;inset:0;height:100%;opacity:0;transform:scale(1.05);transition:opacity .5s,transform .9s cubic-bezier(.2,.7,.2,1)}.pics img.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.pics img,.hero{transition:none}}
+.hero h1{font-size:clamp(58px,7.7vw,128px);line-height:1.08;letter-spacing:-.06em;white-space:nowrap}.hero p{font-size:20px;margin:22px 0 24px}
+.for{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:440px}
+.for button{background:#fff;border:0;border-radius:4px;padding:19px 0;font-size:19px;font-weight:700}
+.for button[aria-pressed=true]{background:#c8435a;color:#fff}.for button:focus-visible,a:focus-visible{outline:3px solid #23392d;outline-offset:2px}
+#pick{margin:20px 0 0;font-size:18px;color:#23392d;font-weight:700;min-height:58px;max-width:440px}
+section{padding:104px 5vw}h2{font-size:clamp(32px,3.4vw,48px);line-height:1.3}
+.items{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:44px}.items img{aspect-ratio:1}
+.items h3{font-size:22px;margin-top:18px}.items p{font-size:18px;color:#c8435a;font-weight:700}.items small{font-size:16px;color:#64756b}
+.how{display:grid;grid-template-columns:1.1fr 1fr;padding:0;background:#e6eee4}.how img{height:100%;min-height:500px}.how div{padding:84px 5vw;align-self:center}
+dl{display:grid;grid-template-columns:96px 1fr;gap:16px;margin:32px 0;font-size:18px}dt{font-weight:700;color:#c8435a}
+footer{padding:34px 5vw 40px;font-size:15px;color:#64756b}.bar{display:none}
+@media(max-width:760px){header{height:60px;padding:0 20px}nav a:not(.btn){display:none}nav .btn{padding:9px 16px;font-size:15px}.logo{font-size:23px}
+.hero{display:block;height:auto;min-height:0;padding-top:min(88vw,43svh)}.hero>.pics{inset:0 0 auto;height:min(88vw,43svh)}.hero>div:not(.pics){padding:0 20px 30px;margin-top:-38px}.hero h1{font-size:17vw}.hero p{font-size:17px;margin:10px 0 16px}.for button{padding:15px 0;font-size:18px}#pick{margin-top:14px}
+section{padding:68px 22px}.items{grid-template-columns:1fr 1fr;gap:26px 14px;margin-top:28px}.items article:first-child{grid-column:1/3}.items h3{font-size:19px;margin-top:12px}.items p{font-size:17px}.items small{font-size:15px}
+.how{grid-template-columns:1fr;padding:0}.how img{min-height:0;height:260px}.how div{padding:48px 22px}
+footer{padding-bottom:104px}.bar{position:fixed;inset:auto 0 0;z-index:6;display:grid;grid-template-columns:1.6fr 1fr 1fr;text-align:center;font-weight:700;background:#fff;box-shadow:0 -1px 0 #dbe3d9}.bar a{padding:18px 0}.bar a:first-child{background:#c8435a;color:#fff}}
+</style>
+<!--book--><style>
+.faq h2{margin-bottom:30px}.faq details{border-top:1px solid rgba(0,0,0,.16)}.faq details:last-child{border-bottom:1px solid rgba(0,0,0,.16)}.faq summary{cursor:pointer;padding:24px 0;font-size:21px;font-weight:700}.faq p{padding:0 0 26px 22px;font-size:18px;max-width:38em}
+dialog{border:0;padding:0;width:min(480px,100vw);max-height:92vh;margin:auto;border-radius:16px;background:#fff;color:#222;font-family:"Noto Sans KR","Malgun Gothic",sans-serif}dialog::backdrop{background:rgba(15,10,8,.62)}
+dialog form,dialog .done{padding:30px 28px 28px}dialog b.t{display:block;font-size:25px;letter-spacing:-.03em;margin-bottom:18px}dialog .x{position:absolute;right:12px;top:12px;width:44px;height:44px;border:0;background:none;font-size:26px;cursor:pointer;color:#555}
+dialog fieldset{border:0;padding:0;margin:0 0 20px;display:grid;grid-template-columns:1fr 1fr;gap:8px}dialog legend{font-weight:700;font-size:17px;padding:0 0 9px}dialog label{position:relative}dialog input{position:absolute;opacity:0;inset:0}dialog label span{display:block;text-align:center;padding:13px 4px;border-radius:8px;background:#f1efec;font-size:17px}dialog input:checked+span{background:#b93a50;color:#fff;font-weight:700}dialog input:focus-visible+span{outline:3px solid #222;outline-offset:2px}
+dialog .go{width:100%;border:0;border-radius:8px;background:#b93a50;color:#fff;font:700 19px/1 "Noto Sans KR","Malgun Gothic",sans-serif;padding:19px;cursor:pointer}dialog .msg{white-space:pre-line;background:#f1efec;border-radius:14px 14px 14px 4px;padding:20px 22px;font-size:18px;margin-bottom:18px}dialog small{display:block;margin-top:14px;color:#666;font-size:15px;text-align:center}
+@media(max-width:760px){.faq summary{font-size:18px;padding:19px 0}.faq p{font-size:16px}dialog{margin:auto 0 0;max-width:none;border-radius:18px 18px 0 0}dialog form,dialog .done{padding:24px 20px 22px}dialog fieldset{margin-bottom:16px}}
+</style><!--/book-->
+</head>
+<body>
+<header id="top"><a class="logo" href="#top">동네꽃집</a><nav><a href="#items">꽃과 가격</a><a href="#how">픽업 안내</a><a class="btn" href="#how">꽃 예약하기</a></nav></header>
+<main>
+<div class="hero"><div><h1>누구에게 줄<br>꽃이에요?</h1><p>하나 고르시면 알맞은 꽃을 알려드려요.</p>
+<div class="for"><button type="button" aria-pressed="true" data-t="생일에는 밝은 색 꽃다발이 좋아요. 35,000원부터예요.">생일</button><button type="button" aria-pressed="false" data-t="졸업에는 사진이 잘 나오는 큰 꽃다발이 좋아요. 45,000원부터예요.">졸업, 축하</button><button type="button" aria-pressed="false" data-t="부모님께는 오래 볼 수 있는 꽃바구니가 좋아요. 55,000원부터예요.">부모님</button><button type="button" aria-pressed="false" data-t="가게를 연 분께는 키우기 쉬운 화분이 좋아요. 30,000원부터예요.">가게 연 날</button></div>
+<p id="pick" aria-live="polite">생일에는 밝은 색 꽃다발이 좋아요. 35,000원부터예요.</p></div><div class="pics"><img class="on" src="flower-gift.jpg" alt="꽃다발을 안은 사람" style="object-position:center 25%"><img src="flower-hand.jpg" alt="튤립과 거베라 꽃다발" style="object-position:100% center"><img src="flower-2.jpg" alt="봄꽃 바구니"><img src="flower-3.jpg" alt="흰 화분"></div></div>
+<section id="items"><h2>가격을 보고 고르세요</h2><div class="items">
+<article><img src="flower-1.jpg" alt="분홍 꽃다발"><h3>꽃다발</h3><p>35,000원부터</p><small>하루 전까지 예약</small></article>
+<article><img src="flower-2.jpg" alt="봄꽃 바구니"><h3>꽃바구니</h3><p>55,000원부터</p><small>이틀 전까지 예약</small></article>
+<article><img src="flower-3.jpg" alt="흰 화분"><h3>화분</h3><p>30,000원부터</p><small>오늘도 가져갈 수 있어요</small></article></div></section>
+<section class="how" id="how"><img src="flower-room.jpg" alt="꽃집 안 모습"><div><h2>예약하고<br>찾으러 오세요</h2><dl><dt>픽업 시간</dt><dd>10:00 – 20:00, 일요일은 쉬어요</dd><dt>위치</dt><dd>동네 도서관 맞은편</dd><dt>주차</dt><dd>가게 앞에 10분 세울 수 있어요</dd><dt>배달</dt><dd>가까운 동네는 배달해 드려요</dd></dl><a class="btn" href="#top">꽃 고르기</a></div></section>
+<!--book--><section class="faq"><h2>자주 묻는 질문</h2><details><summary>어떤 꽃을 골라야 할지 모르겠어요.</summary><p>받는 분과 금액만 알려 주세요. 그날 싱싱한 꽃으로 골라 드려요.</p></details><details><summary>만든 꽃을 미리 볼 수 있어요?</summary><p>네, 다 만들면 사진을 보내 드려요.</p></details><details><summary>얼마나 오래 가요?</summary><p>물을 매일 갈아 주면 5–7일쯤 볼 수 있어요. 돌보는 방법도 적어 드려요.</p></details></section><!--/book-->
+</main>
+<footer>예시로 만든 홈페이지예요. 가게 이름, 가격, 사진은 실제가 아니에요.</footer>
+<div class="bar"><a href="#how">꽃 예약하기</a><a href="#items">가격</a><a href="#how">길 찾기</a></div>
+<script>
+const b=[...document.querySelectorAll(".for button")],p=[...document.querySelectorAll(".pics img")],c=["#d5e6c3","#ffc9bd","#f8bfd0","#c4dfd3"];b.forEach((x,i)=>x.onclick=()=>{b.forEach(y=>y.setAttribute("aria-pressed",y===x));p.forEach((q,k)=>q.classList.toggle("on",k===i));document.querySelector(".hero").style.background=c[i];document.getElementById("pick").textContent=x.dataset.t});
+</script>
+<!--book--><dialog aria-label="꽃 예약"><button class="x" type="button" aria-label="닫기">×</button><form><b class="t">꽃 예약</b><fieldset><legend>누구에게 주세요?</legend><label><input type="radio" name="q0" value="생일" checked><span>생일</span></label><label><input type="radio" name="q0" value="졸업, 축하"><span>졸업, 축하</span></label><label><input type="radio" name="q0" value="부모님"><span>부모님</span></label><label><input type="radio" name="q0" value="가게 연 날"><span>가게 연 날</span></label></fieldset><fieldset><legend>얼마쯤 생각하세요?</legend><label><input type="radio" name="q1" value="3만 원대" checked><span>3만 원대</span></label><label><input type="radio" name="q1" value="5만 원대"><span>5만 원대</span></label><label><input type="radio" name="q1" value="7만 원대"><span>7만 원대</span></label><label><input type="radio" name="q1" value="추천해 주세요"><span>추천해 주세요</span></label></fieldset><fieldset><legend>언제 찾으러 오세요?</legend><label><input type="radio" name="q2" value="내일" checked><span>내일</span></label><label><input type="radio" name="q2" value="모레"><span>모레</span></label><label><input type="radio" name="q2" value="이번 주말"><span>이번 주말</span></label><label><input type="radio" name="q2" value="다음 주"><span>다음 주</span></label></fieldset><button class="go">예약 문자 만들기</button></form><div class="done" hidden><b class="t">이대로 보내면 끝이에요</b><p class="msg" aria-live="polite"></p><button class="go" type="button">문자 복사하기</button><small>예시 화면이라 실제로 예약되지는 않아요.</small></div></dialog>
+<script>(()=>{const d=document.querySelector("dialog"),f=d.querySelector("form"),e=d.querySelector(".done"),m=d.querySelector(".msg"),c=e.querySelector(".go");
+const open=v=>{v.preventDefault();f.hidden=false;e.hidden=true;c.textContent="문자 복사하기";const s=document.querySelector(".for [aria-pressed=true]");if(s)f.querySelectorAll("[name=q0]").forEach(i=>i.checked=i.value===s.textContent);d.showModal()};
+document.querySelectorAll("a").forEach(a=>{if(a.textContent.includes("예약"))a.addEventListener("click",open)});
+d.querySelector(".x").onclick=()=>d.close();d.onclick=v=>{if(v.target===d)d.close()};
+f.onsubmit=v=>{v.preventDefault();const g=new FormData(f);m.textContent="안녕하세요, 동네꽃집이죠?\n"+["q0","q1","q2"].map(k=>"· "+g.get(k)).join("\n")+"\n예약할 수 있을까요?";f.hidden=true;e.hidden=false;c.focus()};
+c.onclick=async()=>{try{await navigator.clipboard.writeText(m.textContent);c.textContent="복사했어요"}catch{const r=document.createRange();r.selectNodeContents(m);getSelection().removeAllRanges();getSelection().addRange(r);c.textContent="글을 길게 눌러 복사해 주세요"}}})();</script><!--/book-->
+</body>
+</html>
